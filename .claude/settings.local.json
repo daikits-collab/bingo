@@ -1,0 +1,16 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(npm init -y)",
+      "Bash(npm install:*)",
+      "Bash(npm start)",
+      "Bash(GAMEID=\"rf2swto0e\":*)",
+      "Bash(curl:*)",
+      "Bash(jq:*)",
+      "Bash(find:*)",
+      "Bash(git config:*)"
+    ],
+    "deny": [],
+    "ask": []
+  }
+}

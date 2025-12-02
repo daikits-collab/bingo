@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>BINGO Game</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="container">
+    <h1>🎲 BINGO Game</h1>
+
+    <!-- ゲーム作成・参加画面 -->
+    <div id="joinScreen" class="screen active">
+      <div class="card">
+        <h2>ゲームに参加</h2>
+
+        <div class="form-group">
+          <label for="playerName">プレイヤー名:</label>
+          <input type="text" id="playerName" maxlength="50" placeholder="名前を入力">
+        </div>
+
+        <div class="form-group">
+          <label for="gameIdInput">ゲームID (既存のゲームに参加する場合):</label>
+          <input type="text" id="gameIdInput" placeholder="ゲームIDを入力" maxlength="20">
+        </div>
+
+        <div class="button-group">
+          <button class="btn btn-primary" onclick="createNewGame()">新しいゲームを作成</button>
+          <button class="btn btn-secondary" onclick="joinExistingGame()">既存のゲームに参加</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ゲーム画面 -->
+    <div id="gameScreen" class="screen">
+      <div class="header">
+        <h2>BINGO</h2>
+        <p>ゲームID: <span id="currentGameId"></span></p>
+        <p>プレイヤー名: <span id="currentPlayerName"></span></p>
+      </div>
+
+      <div class="game-content">
+        <div class="game-info">
+          <h3>抽出された番号</h3>
+          <div id="drawnNumbersContainer">
+            <div id="lastNumber" class="last-number">-</div>
+            <div id="allNumbers" class="all-numbers"></div>
+          </div>
+        </div>
+
+        <div class="bingo-card">
+          <div class="bingo-header">
+            <div>B</div>
+            <div>I</div>
+            <div>N</div>
+            <div>G</div>
+            <div>O</div>
+          </div>
+          <div id="bingoGrid" class="bingo-grid"></div>
+        </div>
+
+        <div class="controls">
+          <button class="btn btn-primary" onclick="drawNumber()">番号を引く</button>
+          <button class="btn btn-warning" onclick="resetGame()">リセット</button>
+          <button class="btn btn-danger" onclick="leaveGame()">ゲームを終了</button>
+        </div>
+
+        <div id="bingoMessage" class="message hidden">
+          🎉 BINGO！おめでとうございます！
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
